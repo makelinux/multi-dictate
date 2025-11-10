@@ -1,6 +1,6 @@
 [Unit]
 Description=Multi-Dictate Service
-Documentation=https://github.com/yourusername/multi-dictate
+Documentation=https://github.com/makelinux/multi-dictate
 After=graphical-session.target
 
 [Service]
