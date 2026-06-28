@@ -336,11 +336,15 @@ class DictationApp:
             lc2 = ""
 
         self.color_style()
-        self.show_status_window(f"Listening {lc2}🎤", "listening")
 
+        self.show_status_window("Starting")
         pasimple_stream = self.setup_pasimple_recording()
+        self.show_status_window(f"Listening {lc2}🎤", "listening")
         try:
             return self._record_chunks(pasimple_stream, max_duration, stop_on_silence)
+        except TimeoutError as e:
+            logger.error(f"Audio read timeout: {e}")
+            raise Exception("Audio read timeout") from e
         finally:
             try:
                 pasimple_stream.close()
@@ -391,6 +395,7 @@ class DictationApp:
 
     def stop_manual_recording(self):
         """Stop the manual recording by setting the stop flag."""
+        self.show_status_window("Stopping")
         if not self.recording_active:
             return
 

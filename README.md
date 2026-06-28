@@ -117,26 +117,39 @@ Check "Remote intergation" - orange icon on the top of the screen
    paplay test.wav
    ```
 
-### Non-QWERTY Layout Issues
+### Keyboard layout detection
+
+The app detects the current keyboard layout via
+`gsettings get org.gnome.desktop.input-sources mru-sources`.
+This requires global (not per-window) input source tracking.
+
+If layout detection is wrong or stuck:
+
+```bash
+# Switch to global input sources
+gsettings set org.gnome.desktop.input-sources per-window false
+
+# Reset stale mru-sources cache
+gsettings reset org.gnome.desktop.input-sources mru-sources
+```
+
+Then switch layouts a few times to repopulate `mru-sources`.
+
+Verify it works:
+```bash
+dconf watch /org/gnome/desktop/input-sources/
+```
+
+### Non-QWERTY layout issues
 
 If text is typed incorrectly on non-QWERTY layouts:
 
-1. Verify XKB tools are installed:
-   ```bash
-   which setxkbmap xkbcomp
-   ```
-
-2. Check layout detection:
-   ```bash
-   python -c "from kbd_utils import get_current_keyboard_layout; print(get_current_keyboard_layout())"
-   ```
-
-3. Test layout mapping:
-   ```bash
-   python test_dictate.py
-   ```
-
-4. On Wayland, you may see warnings about Xwayland - these can be safely ignored.
+- Verify XKB tools are installed - `which setxkbmap xkbcomp`
+- Check layout detection -
+  `python -c "from kbd_utils import get_current_keyboard_layout; print(get_current_keyboard_layout())"`
+- Test layout mapping - `python test_dictate.py`
+- On Wayland, you may see warnings about Xwayland -
+  these can be safely ignored.
 
 ## Development
 

@@ -108,6 +108,13 @@ if ! python3 -c "from kbd_utils import get_current_keyboard_layout" 2>/dev/null;
     echo "WARNING: Layout detection failed"
 fi
 
+# Ensure global input source tracking for layout detection
+if [ "$(gsettings get org.gnome.desktop.input-sources per-window 2>/dev/null)" = "true" ]; then
+    echo "Switching input sources to global mode for layout detection..."
+    gsettings set org.gnome.desktop.input-sources per-window false
+fi
+gsettings reset org.gnome.desktop.input-sources mru-sources 2>/dev/null
+
 echo ""
 echo "Setting up application..."
 
