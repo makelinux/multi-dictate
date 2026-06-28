@@ -227,8 +227,10 @@ class DictationApp:
         self.shutdown_flag = True
 
     def setup_pasimple_recording(self):
+        logger.debug("")
         """Create and return a new pasimple audio recording stream"""
-        return pasimple.PaSimple(
+        # ~/.local/lib/python3.14/site-packages/pasimple/pa_simple.py
+        ret = pasimple.PaSimple(
             pasimple.PA_STREAM_RECORD,
             FORMAT,
             CHANNELS,
@@ -238,6 +240,8 @@ class DictationApp:
             maxlength=BYTES_PER_SEC * 2,
             fragsize=BYTES_PER_SEC // 5,
         )
+        logger.debug("")
+        return ret
 
     def _speak_with_gtts(self, text):
         """Try to speak text using gTTS and pasimple."""
@@ -340,6 +344,7 @@ class DictationApp:
         self.show_status_window("Starting")
         pasimple_stream = self.setup_pasimple_recording()
         self.show_status_window(f"Listening {lc2}🎤", "listening")
+        logger.debug("self.setup_pasimple_recording done")
         try:
             return self._record_chunks(pasimple_stream, max_duration, stop_on_silence)
         except TimeoutError as e:
@@ -347,9 +352,12 @@ class DictationApp:
             raise Exception("Audio read timeout") from e
         finally:
             try:
+                logger.debug("closing pasimple_stream")
                 pasimple_stream.close()
+                logger.debug("closed pasimple_stream")
             except Exception:
                 pass
+            pasimple_stream = None
             self.hide_status_window()
 
     def _record_chunks(self, pasimple_stream, max_duration, stop_on_silence=False):
@@ -366,6 +374,7 @@ class DictationApp:
 
         for chunk_num in range(int(max_duration * 1000 / chunk_duration_ms)):
             if self.stop_recording_flag or self.shutdown_flag:
+                logger.debug("breaking")
                 break
 
             chunk = pasimple_stream.read(vad_chunk_size)
@@ -395,6 +404,7 @@ class DictationApp:
 
     def stop_manual_recording(self):
         """Stop the manual recording by setting the stop flag."""
+        logger.debug("Stopping")
         self.show_status_window("Stopping")
         if not self.recording_active:
             return
