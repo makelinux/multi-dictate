@@ -92,7 +92,14 @@ fi
 # Install Python dependencies
 echo ""
 echo "Installing Python dependencies..."
-pip install --user -r requirements.txt
+python3 -m pip install --user -r requirements.txt
+
+if ! python3 -c 'from box import Box'; then
+    echo "Cannot import Box. Repair conflicting packages with:" >&2
+    echo "  python3 -m pip uninstall box" >&2
+    echo "  python3 -m pip install --user --force-reinstall python-box" >&2
+    exit 1
+fi
 
 # Test for missing components
 if ! command -v setxkbmap &> /dev/null || ! command -v xkbcomp &> /dev/null; then
@@ -134,7 +141,7 @@ cp keyboard.yaml "$CONFIG_DIR/"
 
 # Install the Python package
 echo "Installing multi-dictate package..."
-pip install --user -e .
+python3 -m pip install --user -e .
 
 # Install desktop entry for GUI launchers
 if [ -f multi-dictate.desktop ]; then
