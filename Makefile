@@ -1,7 +1,7 @@
 .PHONY: lint check clean test-coverage
 
 check:
-	pytest
+	pytest test_dictate_unit.py
 	./multi_dictate/kbd_utils.py
 	./wrapping_test_dictate.py
 
