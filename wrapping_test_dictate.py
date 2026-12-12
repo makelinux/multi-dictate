@@ -5,6 +5,10 @@ import subprocess
 import sys
 import time
 
+if not os.environ.get("DISPLAY"):
+    print("Skipping wrapping test: no DISPLAY")
+    sys.exit(0)
+
 import pyautogui
 import yaml
 from box import Box
