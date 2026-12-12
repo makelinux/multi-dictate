@@ -16,4 +16,6 @@ PyYAML>=6.0
 screeninfo
 SpeechRecognition>=3.10.0
 # vosk>=0.3.45                 # For offline speech recognition
+# pkg_resources (imported by webrtcvad) removed from setuptools 81
+setuptools<81
 webrtcvad>=2.0.10
