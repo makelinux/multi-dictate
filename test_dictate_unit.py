@@ -15,6 +15,12 @@ from unittest.mock import MagicMock, Mock, PropertyMock, mock_open, patch
 import pytest
 import speech_recognition as sr
 
+sys.modules['pyautogui'] = MagicMock()
+sys.modules['vosk'] = MagicMock()
+levenshtein = MagicMock()
+levenshtein.distance.return_value = 0
+sys.modules['Levenshtein'] = levenshtein
+
 
 @pytest.fixture
 def mock_dependencies():
@@ -25,6 +31,7 @@ def mock_dependencies():
          patch('multi_dictate.dictate.gTTS') as mock_gtts, \
          patch('multi_dictate.dictate.AudioSegment') as mock_audio_segment, \
          patch('vosk.SetLogLevel') as mock_vosk_log, \
+         patch('tkinter.Tk'), \
          patch('multi_dictate.kbd_utils.check_dictation_keybindings') as mock_check_kb, \
          patch('multi_dictate.kbd_utils.get_current_keyboard_layout') as mock_get_layout, \
          patch('multi_dictate.kbd_utils.for_typewrite') as mock_for_typewrite, \
