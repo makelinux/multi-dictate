@@ -413,5 +413,8 @@ def test_for_typewrite():
 if __name__ == "__main__":
     import sys
 
+    if not os.environ.get("DISPLAY"):
+        print("Skipping keyboard mapping test: no DISPLAY")
+        sys.exit(0)
     success = test_for_typewrite()
     sys.exit(0 if success else 1)
